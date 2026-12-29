@@ -1,0 +1,16 @@
+feature,objective,contribution
+Guided onboarding,Increase weekly active users,3
+Guided onboarding,Reduce customer churn,2
+Guided onboarding,Lower support ticket volume,2
+Slack integration,Increase weekly active users,2
+Slack integration,Reduce customer churn,1
+Self-serve help center,Lower support ticket volume,3
+Self-serve help center,Reduce customer churn,1
+Usage alerts,Reduce customer churn,3
+Usage alerts,Increase weekly active users,1
+Mobile app,Increase weekly active users,3
+Mobile app,Reduce customer churn,1
+Custom dashboards,Increase weekly active users,1
+Custom dashboards,Reduce customer churn,2
+Dark mode,Increase weekly active users,1
+Single sign-on,Reduce customer churn,2

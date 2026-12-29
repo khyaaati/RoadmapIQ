@@ -1,0 +1,9 @@
+name,description,effort_weeks
+Guided onboarding,Step-by-step setup for new accounts,4
+Slack integration,Send alerts and updates to Slack channels,3
+Self-serve help center,Searchable articles inside the product,5
+Usage alerts,Email customers when activity drops,2
+Mobile app,Native iOS and Android app,14
+Custom dashboards,Let customers build their own views,8
+Dark mode,Alternative color theme,2
+Single sign-on,SAML login for larger customers,6

@@ -1,0 +1,18 @@
+feature,team,rating,comment
+Guided onboarding,Sales,5,New customers stall in week one
+Guided onboarding,Engineering,4,Mostly front-end work
+Guided onboarding,Support,5,Setup is a common question
+Slack integration,Sales,4,Comes up in demos
+Slack integration,Engineering,4,API is well documented
+Self-serve help center,Support,5,Would cut repeat questions
+Self-serve help center,Sales,2,Rarely affects a deal
+Usage alerts,Support,4,Helps us reach out early
+Usage alerts,Engineering,4,Data already exists
+Mobile app,Sales,5,Frequent request
+Mobile app,Engineering,1,Too large for the current team
+Custom dashboards,Sales,4,Wanted by bigger accounts
+Custom dashboards,Engineering,3,Needs a new data layer
+Dark mode,Design,4,Quick polish
+Dark mode,Sales,2,Nobody asks for it
+Single sign-on,Sales,5,Blocks enterprise deals
+Single sign-on,Engineering,3,Use a vendor
