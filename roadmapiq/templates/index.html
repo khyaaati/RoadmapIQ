@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>What should we build next?</h1>
+<p>Features are placed in rank order. Smaller ones can fill leftover capacity.</p>
+<form class="controls" method="get">
+  {% for key, value in weights.items() %}
+  <label>{{ labels[key][0]|upper }}{{ labels[key][1:] }} <output>{{ value|round|int }}</output>
+    <input type="range" name="{{ key }}" min="0" max="100" value="{{ value|round|int }}"
+           oninput="this.previousElementSibling.value=this.value"></label>
+  {% endfor %}
+  <label>Capacity (person-weeks)
+    <input type="number" name="capacity" min="1" max="1000" step="any" value="{{ '%g'|format(capacity) }}"></label>
+  <button>Update ranking</button>
+</form>
+{% for horizon in ["Now", "Next", "Later"] %}
+{% set group = rows|selectattr("horizon", "equalto", horizon)|list %}
+<section>
+  <h2>{{ horizon }} <small>{{ '%g'|format(group|sum(attribute="effort_weeks")) }} person-weeks</small></h2>
+  {% for r in group %}
+  <article>
+    <span class="rank">{{ r.rank }}</span>
+    <div><h3><a href="{{ url_for('feature', fid=r.id) }}">{{ r.name }}</a></h3><p>{{ r.why }}</p></div>
+    <div class="facts"><strong>{{ r.score|round|int }}</strong>
+      <span>{{ '%g'|format(r.effort_weeks) }} wks</span>
+      <span>{% if r.best_rank == r.worst_rank %}Rank holds{% else %}Rank {{ r.best_rank }} to {{ r.worst_rank }}{% endif %}</span></div>
+  </article>
+  {% else %}<p>Nothing planned.</p>{% endfor %}
+</section>
+{% endfor %}
+{% set q = request.query_string.decode() %}
+<p><a href="{{ url_for('report') }}?{{ q }}">Report (Markdown)</a> &nbsp; <a href="{{ url_for('export') }}?{{ q }}">Export CSV</a></p>
+{% endblock %}

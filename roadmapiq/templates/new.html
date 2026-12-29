@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Add feature | RoadmapIQ{% endblock %}
+{% block body %}
+<h1>Add feature</h1>
+<form method="post" class="stack">
+  <label>Name <input name="name" required maxlength="200"></label>
+  <label>Description <input name="description" maxlength="1000"></label>
+  <label>Effort (person-weeks) <input name="effort_weeks" type="number" min="0.5" max="200" step="0.5" required></label>
+  <h2>Contribution to each objective</h2>
+  {% for o in objectives %}<label>{{ o.name }}
+    <select name="okr_{{ o.id }}"><option value="0">None</option><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label>{% endfor %}
+  <button>Add feature</button>
+</form>
+{% endblock %}
